@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAIGON 1970 – TET COLLECTION</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <div>
+          <h1>SAIGON 1970 – TET COLLECTION</h1>
+          <div class="subtitle">Bộ sưu tập 44 phân cảnh Tết Sài Gòn 1970 · Xuất bản công khai qua Google Drive</div>
+        </div>
+        <div class="stats" id="statsBar"></div>
+      </div>
+      <div class="controls">
+        <div class="filters">
+          <button class="filter-btn active" onclick="setFilter('ALL', this)">Tất cả</button>
+          <button class="filter-btn" onclick="setFilter('QC_PASSED', this)">QC_PASSED</button>
+          <button class="filter-btn" onclick="setFilter('QC_FAILED', this)">QC_FAILED</button>
+        </div>
+        <input type="search" class="search-box" placeholder="Tìm theo mã cảnh (vd: SCENE-012) hoặc tên..." oninput="onSearch(this.value)">
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="grid" id="videoGrid"></section>
+  </main>
+
+  <div class="modal" id="videoModal" onclick="if(event.target===this) closePlayer()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="modalTitle">SCENE</strong>
+        <button class="modal-close" onclick="closePlayer()">Đóng ✕</button>
+      </div>
+      <iframe id="modalFrame" class="modal-iframe" allow="autoplay; fullscreen" allowfullscreen></iframe>
+      <div class="modal-foot" id="modalMeta"></div>
+    </div>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
